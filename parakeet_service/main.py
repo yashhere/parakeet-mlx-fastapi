@@ -4,9 +4,10 @@ from typing import Optional
 
 import typer
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from parakeet_service import config
-from parakeet_service.config import WORKERS, configure_logging, logger
+from parakeet_service.config import CORS_ORIGINS, WORKERS, configure_logging, logger
 from parakeet_service.model import lifespan
 from parakeet_service.routes import router
 
@@ -40,6 +41,14 @@ def create_app(model_name: Optional[str] = None) -> FastAPI:
     # Set model name in app state if provided
     if model_name:
         server.state.model_name = model_name
+
+    if CORS_ORIGINS:
+        server.add_middleware(
+            CORSMiddleware,
+            allow_origins=CORS_ORIGINS,
+            allow_methods=["*"],
+            allow_headers=["*"],
+        )
 
     server.include_router(router)
 
