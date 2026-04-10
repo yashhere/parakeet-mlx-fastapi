@@ -14,6 +14,13 @@ DEFAULT_MODEL_NAME = "mlx-community/parakeet-tdt-1.1b"
 # Server configuration
 WORKERS = int(os.getenv("PARAKEET_WORKERS", "1"))
 
+# CORS configuration
+# Set PARAKEET_CORS_ORIGINS to a comma-separated list of allowed origins to enable CORS.
+# If unset or empty, CORS is disabled entirely (secure by default).
+# Example: PARAKEET_CORS_ORIGINS=http://localhost:3000,https://myapp.example.com
+_cors_env = os.getenv("PARAKEET_CORS_ORIGINS", "").strip()
+CORS_ORIGINS: list[str] = [o.strip() for o in _cors_env.split(",") if o.strip()]
+
 # Audio processing configuration
 TARGET_SR = 16000
 MODEL_PRECISION = "bf16"
